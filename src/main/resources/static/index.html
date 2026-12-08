@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>检查点存储与崩溃恢复 · Agent 基础设施工作台</title>
+    <link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="logo">CPS</div>
+        <div class="brand-text">
+            <h1>检查点存储与崩溃恢复</h1>
+            <p>Append-only Checkpoint Store · 对标 LangGraph AsyncPostgresSaver</p>
+        </div>
+    </div>
+    <div class="top-actions">
+        <span class="pill" id="modeBadge">落盘模式 --</span>
+        <span class="pill" id="cpBadge">检查点 --</span>
+        <span class="pill pill-ok" id="recBadge">恢复 0 次</span>
+        <button class="btn primary" id="btnNew">新建任务</button>
+        <button class="btn ghost" id="btnReset">重置演示</button>
+    </div>
+</header>
+
+<main>
+    <section class="kpis" id="kpis"></section>
+
+    <div class="layout">
+        <aside class="panel list-panel">
+            <div class="panel-head">
+                <h2>Agent 运行</h2>
+                <span class="hint" id="listHint">内存 / 磁盘</span>
+            </div>
+            <div class="run-list" id="runList">
+                <div class="empty">还没有运行记录</div>
+            </div>
+        </aside>
+
+        <section class="panel detail-panel" id="detail">
+            <div class="empty big">
+                <div class="empty-icon">◷</div>
+                <p>选择左侧运行查看检查点时间线</p>
+            </div>
+        </section>
+    </div>
+
+    <section class="panel bench-panel">
+        <div class="panel-head">
+            <h2>落盘模式对比 <span class="sub">SYNC 逐条落盘 vs BATCH 批量缓冲</span></h2>
+            <div class="bench-actions">
+                <label class="inline-field">条数
+                    <input id="benchCount" type="number" value="300" min="20" max="2000"/>
+                </label>
+                <button class="btn blue" id="btnBench">运行对比</button>
+            </div>
+        </div>
+        <div class="bench-body" id="benchBody">
+            <div class="empty">点「运行对比」写入同样数量的检查点，比较两种模式的耗时</div>
+        </div>
+    </section>
+</main>
+
+<div class="toast" id="toast"></div>
+<script src="/app.js"></script>
+</body>
+</html>

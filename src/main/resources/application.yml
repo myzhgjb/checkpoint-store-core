@@ -1,0 +1,27 @@
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+spring:
+  application:
+    name: checkpoint-store
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+
+# 所有运行态数据落在项目目录下 data/，便于演示"杀进程 → 重启恢复"
+agent:
+  data-dir: ./data
+  # 默认落盘模式：sync = 每条检查点同步落盘；batch = 内存缓冲、一次落盘
+  durability-mode: sync
+  # 演示用的单步模拟耗时（毫秒）
+  step-latency-ms: 18
+
+logging:
+  level:
+    root: INFO
+    com.myzhgjb.checkpointstore: INFO
